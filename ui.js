@@ -424,12 +424,8 @@ export function setupPanelToggles() {
         assetTypeSelector.querySelectorAll('.asset-type-btn').forEach(btn => btn.classList.remove('active'));
         button.classList.add('active');
 
-        // Disable transparency toggle for backgrounds
-        if (button.dataset.type === 'Background') {
-            transparentToggleBtn.style.display = 'none';
-        } else {
-            transparentToggleBtn.style.display = 'block';
-        }
+        // Always show the transparency toggle
+        transparentToggleBtn.style.display = 'block';
     });
 
     transparentToggleBtn.addEventListener('click', () => {

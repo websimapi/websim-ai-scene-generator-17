@@ -88,7 +88,7 @@ async function handleGenerateAsset() {
     try {
         const toggleBtn = document.getElementById('asset-transparent-toggle');
         const assetType = document.querySelector('.asset-type-btn.active').dataset.type;
-        const isTransparent = assetType !== 'Background' && toggleBtn.classList.contains('toggled-on');
+        const isTransparent = toggleBtn.classList.contains('toggled-on');
         const aspectRatio = assetType === 'Background' ? '16:9' : '1:1';
         
         const result = await generateImage(prompt, isTransparent, aspectRatio);
