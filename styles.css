@@ -433,41 +433,6 @@ button:hover {
     margin-bottom: 10px;
 }
 
-.background-layer-slot {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 5px;
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
-    margin-bottom: 5px;
-    background-color: var(--input-bg);
-}
-
-.layer-thumbnail {
-    width: 40px;
-    height: 30px;
-    object-fit: cover;
-    border-radius: 2px;
-}
-
-.background-layer-slot span {
-    flex-grow: 1;
-    font-size: 0.9em;
-}
-
-.remove-layer-btn {
-    width: 24px;
-    height: 24px;
-    padding: 2px;
-    background-color: var(--danger-color);
-    border: none;
-    color: white;
-    font-weight: bold;
-    flex-shrink: 0;
-    line-height: 1;
-}
-
 @media (max-width: 768px) {
     #app-container {
         flex-direction: column;

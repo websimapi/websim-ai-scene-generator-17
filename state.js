@@ -1,5 +1,5 @@
 export const sceneState = {
-    backgrounds: [],
+    background: null,
     assets: [], // { id, type, prompt, url, x, y, width, height, name }
 };
 
@@ -41,3 +41,4 @@ export function removeAsset(id) {
         markAsDirty();
     }
 }
+

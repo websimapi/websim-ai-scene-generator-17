@@ -2,7 +2,7 @@ import { sceneState, addAssetToScene, updateAsset, removeAsset, markAsDirty } fr
 import { updatePropertiesPanel, lastGeneratedAsset, selectLibraryAsset } from './ui.js';
 
 let canvas, ctx;
-let backgroundImages = [];
+let backgroundImage = null;
 const assetImages = {};
 
 let activeTool = 'move'; // 'move', 'add', 'delete'
@@ -61,7 +61,7 @@ export function clearAssetImages() {
     for (const key in assetImages) {
         delete assetImages[key];
     }
-    backgroundImages = []; // Also clear background images to force a reload
+    backgroundImage = null; // Also clear background image to force a reload
 }
 
 export function initializeCanvas(canvasElement) {
@@ -124,23 +124,14 @@ export function redrawCanvas() {
     if (!ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Draw background layers
-    if (sceneState.backgrounds.length > 0 && backgroundImages.length !== sceneState.backgrounds.length) {
-        backgroundImages = [];
-        sceneState.backgrounds.forEach(bgUrl => {
-            const img = new Image();
-            img.src = bgUrl;
-            img.onload = () => redrawCanvas();
-            backgroundImages.push(img);
-        });
+    // Draw background
+    if (sceneState.background && !backgroundImage) {
+        backgroundImage = new Image();
+        backgroundImage.src = sceneState.background;
+        backgroundImage.onload = () => redrawCanvas();
     }
-
-    if (backgroundImages.length > 0) {
-        backgroundImages.forEach(bgImg => {
-            if (bgImg.complete) {
-                ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
-            }
-        });
+    if (backgroundImage) {
+        ctx.drawImage(backgroundImage, 0, 0, canvas.width, canvas.height);
     }
 
     // Draw assets

@@ -16,10 +16,7 @@ export function handleImportJson() {
                 const importedData = JSON.parse(readerEvent.target.result);
                 
                 if (importedData && Array.isArray(importedData.assets)) {
-                    if (importedData.background && !Array.isArray(importedData.backgrounds)) {
-                        importedData.backgrounds = [importedData.background];
-                    }
-                    sceneState.backgrounds = importedData.backgrounds || [];
+                    sceneState.background = importedData.background || null;
                     sceneState.assets = importedData.assets || [];
                     
                     clearAssetImages();
@@ -54,3 +51,4 @@ export function handleExportJson() {
     linkElement.setAttribute('download', exportFileDefaultName);
     linkElement.click();
 }
+
