@@ -32,7 +32,7 @@ async function handleGenerateScene() {
     try {
         // 1. Generate and set background
         const bgResult = await generateImage(prompt, false, "16:9");
-        sceneState.background = bgResult.url;
+        sceneState.backgrounds = [bgResult.url];
 
         // 2. Add background to asset library
         const backgroundAssetData = {
